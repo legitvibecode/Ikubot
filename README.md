@@ -1,7 +1,7 @@
 # IkuBot
 
 <p align="center">
-  <img src="assets/ikubot-banner.svg" alt="IkuBot Stable — поздравляем с релизом!" width="100%">
+  <img src="assets/ikubot-banner.jpg" alt="IkuBot Stable — поздравляем с релизом!" width="100%">
 </p>
 
 Discord-бот для модерации сервера и локальная веб-панель управления.
