@@ -619,7 +619,7 @@ html.custom-cursor,html.custom-cursor * { cursor:none!important; }
 }
 
 
-/* IkuBot 2.0 Stable — low-cost Liquid Glass performance profile. */
+/* IkuBot — low-cost Liquid Glass performance profile. */
 :root { --blur: 8px; }
 .ambient { filter: blur(30px); opacity: .075; animation: none !important; }
 .sidebar, .panel, .card, .stat-card, .topbar, .release-strip, .toast, .modal, .glass-card {
