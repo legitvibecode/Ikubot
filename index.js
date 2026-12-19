@@ -383,10 +383,10 @@ client.on(Events.MessageCreate, async message => {
   if (!message.guild || message.author?.bot) return;
   cacheMessage(message);
   const settings = getSettings(message.guild.id);
-  const automodBypass = Boolean(message.member?.permissions?.has(PermissionFlagsBits.Administrator) || message.member?.permissions?.has(PermissionFlagsBits.ManageMessages));
+  // Автомодерация применяется ко всем участникам, включая модераторов и администраторов.
 
-  // Anti-spam: rolling two-second window.
-  if (settings.antiSpam && !automodBypass) {
+  // Anti-spam: rolling two-second window. Delete the triggering message before applying timeout.
+  if (settings.antiSpam) {
     const now = Date.now();
     const key = `${message.guild.id}:${message.author.id}`;
     const recent = (spamMap.get(key) || []).filter(time => now - time < SPAM_WINDOW_MS);
@@ -395,19 +395,24 @@ client.on(Events.MessageCreate, async message => {
     if (spamMap.size > 10000) spamMap.delete(spamMap.keys().next().value);
     if (recent.length >= Math.max(3, Math.min(10, Number(settings.spamLimit) || 5))) {
       try {
+        await message.delete();
+      } catch (error) {
+        console.error('[AUTOMOD SPAM DELETE]', error.message);
+      }
+      try {
         if (message.member?.moderatable) {
           await message.member.timeout(60_000, 'Автоматическая защита от спама');
         }
-        addLog('automod', 'Антиспам', `${message.author.tag}: превышен лимит сообщений`, message.guild, message.author.tag);
       } catch (error) {
-        console.error('Anti-spam:', error.message);
+        console.error('[AUTOMOD SPAM TIMEOUT]', error.message);
       }
+      addLog('automod', 'Антиспам', `${message.author.tag}: превышен лимит сообщений за 2 секунды`, message.guild, message.author.tag);
       spamMap.delete(key);
       return;
     }
   }
 
-  if (!automodBypass && settings.duplicateFilter && message.content.trim().length >= 4) {
+  if (settings.duplicateFilter && message.content.trim().length >= 4) {
     const normalized = message.content.trim().toLocaleLowerCase().replace(/\s+/g, ' ');
     const duplicateKey = `${message.guild.id}:${message.author.id}:${normalized.slice(0, 180)}`;
     const recent = (duplicateMap.get(duplicateKey) || []).filter(time => Date.now() - time < 10_000);
@@ -418,29 +423,46 @@ client.on(Events.MessageCreate, async message => {
     if (recent.length >= limit) {
       try {
         await message.delete();
-        if (message.member?.moderatable) await message.member.timeout(30_000, 'Автоматическая защита от повторяющихся сообщений');
-        addLog('automod', 'Повторяющиеся сообщения', `${message.author.tag}: обнаружено повторяющееся сообщение`, message.guild, message.author.tag);
-      } catch (error) { console.error('[AUTOMOD DUPLICATE]', error.message); }
+      } catch (error) {
+        console.error('[AUTOMOD DUPLICATE DELETE]', error.message);
+      }
+      try {
+        if (message.member?.moderatable) {
+          await message.member.timeout(30_000, 'Автоматическая защита от повторяющихся сообщений');
+        }
+      } catch (error) {
+        console.error('[AUTOMOD DUPLICATE TIMEOUT]', error.message);
+      }
+      addLog('automod', 'Повторяющиеся сообщения', `${message.author.tag}: обнаружено ${recent.length} одинаковых сообщений за 10 секунд`, message.guild, message.author.tag);
       duplicateMap.delete(duplicateKey);
       return;
     }
   }
 
-  if (!automodBypass && settings.mentionFilter) {
-    const mentionCount = message.mentions.users.size + message.mentions.roles.size;
-    const limit = Math.max(2, Math.min(20, Number(settings.mentionLimit) || 5));
-    const massMention = Boolean(settings.blockMassMentions && message.mentions.everyone);
-    if (massMention || mentionCount >= limit) {
-      try {
-        await message.delete();
-        if (message.member?.moderatable) await message.member.timeout(60_000, 'Автоматическая защита от массовых упоминаний');
-        addLog('automod', 'Массовые упоминания', `${message.author.tag}: удалено сообщение с ${mentionCount} упоминаниями`, message.guild, message.author.tag);
-      } catch (error) { console.error('[AUTOMOD MENTIONS]', error.message); }
-      return;
+  // The @everyone/@here switch is independent from the numeric mention limit.
+  const mentionCount = message.mentions.users.size + message.mentions.roles.size;
+  const limit = Math.max(2, Math.min(20, Number(settings.mentionLimit) || 5));
+  const massMention = Boolean(settings.blockMassMentions && message.mentions.everyone);
+  const tooManyMentions = Boolean(settings.mentionFilter && mentionCount >= limit);
+  if (massMention || tooManyMentions) {
+    try {
+      await message.delete();
+    } catch (error) {
+      console.error('[AUTOMOD MENTIONS DELETE]', error.message);
     }
+    try {
+      if (message.member?.moderatable) {
+        await message.member.timeout(60_000, 'Автоматическая защита от массовых упоминаний');
+      }
+    } catch (error) {
+      console.error('[AUTOMOD MENTIONS TIMEOUT]', error.message);
+    }
+    const reason = massMention ? '@everyone/@here' : `${mentionCount} упоминаний`;
+    addLog('automod', 'Массовые упоминания', `${message.author.tag}: удалено сообщение (${reason})`, message.guild, message.author.tag);
+    return;
   }
 
-  if (!automodBypass && settings.blockInvites && /(?:discord\.gg\/|discord(?:app)?\.com\/invite\/)/i.test(message.content)) {
+  if (settings.blockInvites && /(?:discord\.gg\/|discord(?:app)?\.com\/invite\/)/i.test(message.content)) {
     try {
       await message.delete();
       addLog('automod', 'Ссылка-приглашение удалена', `${message.author.tag} в #${message.channel.name}`, message.guild, message.author.tag);
