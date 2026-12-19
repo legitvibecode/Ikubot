@@ -1,8 +1,7 @@
 {
-  "name": "ikubot-control-center",
-  "version": "2.0.0",
+  "name": "ikubot",
   "private": true,
-  "description": "IkuBot 2.0 Stable — Discord moderation bot and local dashboard",
+  "description": "IkuBot — Discord moderation bot and local dashboard",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
