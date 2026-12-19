@@ -6,5 +6,5 @@
   if (heading) heading.textContent = 'IkuBot';
   if (subtitle) subtitle.textContent = 'Был полностью переписан. Это решение было принято разработчиком.';
   document.querySelectorAll('.footer-version').forEach(el => el.textContent = 'DEVELOPER DECISION');
-  document.querySelectorAll('.sidebar-version b').forEach(el => el.textContent = 'RECODED');
+  document.querySelectorAll('.sidebar-version b').forEach(el => el.textContent = 'IKUBOT');
 })();
