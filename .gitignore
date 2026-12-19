@@ -1,0 +1,22 @@
+# Dependencies and generated files
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Secrets — never commit these
+.env
+.env.*
+!.env.example
+
+# Per-server private data (logs, warnings, settings, XP)
+data/store.json
+data/store.json.tmp
+data/*.tmp
+
+# Local editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+coverage/

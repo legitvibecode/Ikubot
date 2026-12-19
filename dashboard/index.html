@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111016">
+  <meta name="description" content="IkuBot Recode — Discord server control center">
+  <title>IkuBot — Полностью переписан</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <div class="ambient ambient-c" aria-hidden="true"></div>
+  <canvas class="cursor-trail" aria-hidden="true"></canvas>
+  <div class="uwu-cursor" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-avatar">
+          <img src="avatar.png" alt="IkuBot" onerror="this.style.display='none'">
+          <span class="brand-fallback">i</span>
+        </div>
+        <div class="brand-copy">
+          <strong>IkuBot</strong>
+          <span>RECODE CONTROL CENTER</span>
+        </div>
+        <button class="icon-button sidebar-close" id="sidebar-close" type="button" aria-label="Закрыть меню">×</button>
+      </div>
+
+      <div class="workspace-switch">
+        <span class="workspace-caption">WORKSPACE</span>
+        <div class="switcher" aria-label="Группы меню">
+          <button class="switch active" data-menu="1" type="button">01</button>
+          <button class="switch" data-menu="2" type="button">02</button>
+        </div>
+      </div>
+
+      <div class="menu-label" id="menu-label">MAIN SPACE</div>
+      <nav id="navigation" class="navigation" aria-label="Основная навигация"></nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-bottom">
+        <a
+          class="developer-contact"
+          href="https://discord.com/users/1187381088998412379"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Открыть Discord-профиль разработчика legitcode — идеи и проблемы"
+        >
+          <span class="developer-contact-icon" aria-hidden="true">↗</span>
+          <span class="developer-contact-copy">
+            <strong>Идеи и проблемы</strong>
+            <small>Написать @legitcode</small>
+          </span>
+          <span class="developer-contact-arrow" aria-hidden="true">↗</span>
+        </a>
+        <div class="bot-status">
+          <span class="online-dot"></span>
+          <div class="status-copy">
+            <strong>IkuBot</strong>
+            <small id="sidebar-status">Подключение...</small>
+          </div>
+          <span class="status-live">LIVE</span>
+        </div>
+        <div class="sidebar-version"><span>DEVELOPER NOTE</span><b>RECODED</b></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню">☰</button>
+          <div class="breadcrumb">
+            <span class="crumb-root">IKUBOT</span>
+            <span class="crumb-slash">/</span>
+            <strong id="page-name">Dashboard</strong>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="server-picker">
+            <span class="server-icon">⌂</span>
+            <div class="server-picker-copy">
+              <small>ACTIVE SERVER</small>
+              <strong id="server-name">Выбери сервер</strong>
+            </div>
+            <select id="guild-select" aria-label="Выбрать сервер"></select>
+            <span class="select-chevron">⌄</span>
+          </div>
+          <div class="topbar-indicator" title="Панель работает"><span></span></div>
+        </div>
+      </header>
+
+      <section class="release-strip">
+        <div class="release-symbol">✳</div>
+        <div class="release-copy">
+          <strong>IkuBot</strong>
+          <small>Был полностью переписан. Это решение было принято разработчиком.</small>
+        </div>
+        <div class="release-message">Поздравляем с релизом!</div>
+        <div class="release-pill">NOW LIVE</div>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="page-content" class="page-content" aria-live="polite">
+        <div class="loading-state"><span class="loader"></span><p>Запускаем IkuBot...</p></div>
+      </div>
+
+      <footer class="footer">
+        <div class="footer-brand"><span>♡</span><strong>IkuBot</strong></div>
+        <span class="footer-divider"></span>
+        <span>Designed with care</span>
+        <span class="footer-version">DEVELOPER DECISION</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <script src="script.js"></script>
+  <script src="release.js"></script>
+</body>
+</html>

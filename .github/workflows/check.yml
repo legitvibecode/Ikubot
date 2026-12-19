@@ -1,0 +1,23 @@
+name: Проверка проекта
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  syntax:
+    name: Проверка синтаксиса (Node.js 20)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить исходный код
+        uses: actions/checkout@v4
+      - name: Настроить Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Установить зависимости
+        run: npm install
+      - name: Проверить синтаксис
+        run: npm run check
