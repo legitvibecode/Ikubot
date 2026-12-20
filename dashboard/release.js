@@ -9,7 +9,7 @@
   if (subtitle) subtitle.textContent = 'Все настройки сервера — в одном месте. Даже те, которые лучше не трогать.';
 
   document.querySelectorAll('.footer-version').forEach(el => {
-    el.textContent = 'СНАЧАЛА ПРОВЕРЬ, ПОТОМ ПАНИКУЙ';
+    el.textContent = 'IKUBOT • DISCORD BOT';
   });
 
   document.querySelectorAll('.sidebar-version b').forEach(el => {
