@@ -1,10 +1,18 @@
-/* IkuBot developer announcement metadata. */
+/* IkuBot dashboard labels. */
 (() => {
-  document.title = 'IkuBot — Полностью переписан';
+  document.title = 'IkuBot — Панель управления';
+
   const heading = document.querySelector('.release-copy strong');
   const subtitle = document.querySelector('.release-copy small');
+
   if (heading) heading.textContent = 'IkuBot';
-  if (subtitle) subtitle.textContent = 'Был полностью переписан. Это решение было принято разработчиком.';
-  document.querySelectorAll('.footer-version').forEach(el => el.textContent = 'DEVELOPER DECISION');
-  document.querySelectorAll('.sidebar-version b').forEach(el => el.textContent = 'IKUBOT');
+  if (subtitle) subtitle.textContent = 'Бот работает. Паника отменяется.';
+
+  document.querySelectorAll('.footer-version').forEach(el => {
+    el.textContent = 'ХАОС ПОД КОНТРОЛЕМ';
+  });
+
+  document.querySelectorAll('.sidebar-version b').forEach(el => {
+    el.textContent = 'IKUBOT';
+  });
 })();
