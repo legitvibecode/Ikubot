@@ -386,7 +386,6 @@ function renderBackup() {
 function renderSettings() {
   shell(titles.settings, 'Информация о панели управления', panel('IkuBot', 'Control Center · Pink Glass Edition', `
     <div class="role-list"><div class="role-row"><span>Версия интерфейса</span><b>IkuBot</b></div><div class="role-row"><span>Дизайн-система</span><b>Liquid Glass</b></div><div class="role-row"><span>Режим доступа</span><b>Localhost</b></div></div>
-    <hr><h3>Поздравляем с релизом!</h3><p>Обновлённый интерфейс IkuBot. Все функции бота и существующие API сохранены.</p>
   `));
 }
 
